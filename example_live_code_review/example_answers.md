@@ -55,9 +55,21 @@ format:
 
 ## Q2 Data wrangling
 
-- **Answer 2a:** C. Line 1 merges demographics onto tract geometries; lines 3-5 compute area, square miles, and density; line 6 uses `|` (or), so a tract qualifies by city membership or density; line 8 removes `non_cont_tracts`; line 9 adds back only the tracts in `add_tracts`, not all of `stl_tracts`; line 11 drops duplicates. A swaps or for and and swaps the roles of the two lists. B misreads line 6, which is boolean indexing that subsets rows, not a column assignment. D drops the city condition and misreads line 9 as restoring every tract.
+- **Answer 2a:** C.
+    - What the code does, line by line:
+        - Line 1 merges demographics onto tract geometries.
+        - Lines 3-5 compute area, square miles, and density.
+        - Line 6 uses `|` (or), so a tract qualifies by city membership or density.
+        - Line 8 removes `non_cont_tracts`.
+        - Line 9 adds back only the tracts in `add_tracts`, not all of `stl_tracts`.
+        - Line 11 drops duplicates.
+    - Why the other options are wrong:
+        - A swaps or for and, and swaps the roles of the two lists.
+        - B misreads line 6, which is boolean indexing that subsets rows, not a column assignment.
+        - D drops the city condition and misreads line 9 as restoring every tract.
 - **Answer 2b:** A. `merge` defaults to `how='inner'`, so only rows whose `NAME` matches in both `stl_tracts` and `final_df` are kept.
-- **Answer 2c:** B. `add_tracts` was added back specifically to restore tracts the density/city filter on line 6 excluded; without that piece of the concat, those tracts stay excluded. The final frame drops from 189 tracts to 166: 23 of the 24 `add_tracts` fail line 6's filter, and the 24th (`2120.02`) is already in `stl_select`.
+- **Answer 2c:** B. `add_tracts` was added back specifically to restore tracts the density/city filter on line 6 excluded; without that piece of the concat, those tracts stay excluded.
+    - The final frame drops from 189 tracts to 166: 23 of the 24 `add_tracts` fail line 6's filter, and the 24th (`2120.02`) is already in `stl_select`.
 
 ---
 
